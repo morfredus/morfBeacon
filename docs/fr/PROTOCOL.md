@@ -191,6 +191,19 @@ rend justement inutile.
   | PhotoHub | 8882 |
   | LanAtlas | 8883 |
 
+### Attribution automatique (morfBeacon 0.9.0)
+
+Le port de la table est un port **préféré**. S'il est occupé, le serveur prend le premier port
+libre entre `8788` et `9199` ; `8787` reste réservé. Il n'y a pas d'arbitre : ouvrir un port est
+atomique, donc deux programmes lancés en même temps ne peuvent pas obtenir le même. Le port
+réellement obtenu part dans `status_port`.
+
+- `StatusServer` et `PresenceService` le font d'eux-mêmes.
+- Un service avec son propre `QTcpServer` appelle `morfbeacon::listenPreferred()`
+  (`morfbeacon/PortAllocator.h`).
+- Un consommateur lit le port dans l'annonce. Une adresse écrite en dur (`status_url`, contrôle
+  de santé) continue de viser le port préféré : garder des ports préférés distincts.
+
 ## 4. Versionnage du protocole
 
 Le champ `proto` porte la version. Un changement **incompatible** du format du

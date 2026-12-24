@@ -29,6 +29,7 @@ add_library(morfBeacon STATIC
     include/morfbeacon/Heartbeat.h
     include/morfbeacon/StatusServer.h
     include/morfbeacon/PresenceService.h
+    include/morfbeacon/PortAllocator.h
 )
 add_library(morfBeacon::morfBeacon ALIAS morfBeacon)
 
@@ -56,4 +57,12 @@ option(MORFBEACON_BUILD_EXAMPLES "Compiler l'exemple de demonstration" ${_morfbe
 
 if(MORFBEACON_BUILD_EXAMPLES)
     add_subdirectory(examples/minimal)
+endif()
+
+# --- Test (build autonome seulement) ---------------------------------------
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+    enable_testing()
+    add_executable(morfbeacon_port_test test/port-allocator-test.cpp)
+    target_link_libraries(morfbeacon_port_test PRIVATE morfBeacon::morfBeacon)
+    add_test(NAME port-allocator COMMAND morfbeacon_port_test)
 endif()

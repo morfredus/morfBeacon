@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.9.0] - 2026-12-24
+
+### Added
+
+- **Automatic port allocation** (`morfbeacon/PortAllocator.h`, `listenPreferred`). A server asks
+  for its preferred port and, when it is taken, gets the first free one in 8788-9199. The kernel
+  arbitrates, so simultaneous starts cannot collide. 8787 is never assigned.
+- `StatusServer` uses it and announces the port it really obtained.
+  **Vendored copies must be resynced** (`sync-morf`).
+
 ## [0.8.1] - 2026-11-07
 
 ### Fixed
