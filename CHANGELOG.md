@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.1] - 2026-12-25
+
+### Fixed
+
+- A server that had been moved to another port stayed there once its preferred port was free
+  again. The preferred port is now tried first; the remembered one only while it is taken.
+  **Vendored copies must be resynced** (`sync-morf`).
+
 ## [0.9.0] - 2026-12-24
 
 ### Added
